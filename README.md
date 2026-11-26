@@ -39,3 +39,20 @@ Clone o repositório e instale as dependências:
 git clone [https://github.com/JoseRicardo-dev/Mapa-de-calor---ecomerce.git](https://github.com/JoseRicardo-dev/Mapa-de-calor---ecomerce.git)
 cd Mapa-de-calor---ecomerce
 pip install pandas plotly
+
+import pandas as pd
+import plotly.express as px
+
+dados = pd.read_csv('/content/Cidades.csv')
+
+grafico = px.density_mapbox(
+    dados,
+    lon='geolocation_lng',
+    lat='geolocation_lat',
+    z='quantidade',
+    mapbox_style='open-street-map',
+    zoom=3,
+    radius=10
+)
+grafico.update_layout(margin={'r': 0, 't': 0, 'b': 0, 'l': 0})
+grafico.show()
